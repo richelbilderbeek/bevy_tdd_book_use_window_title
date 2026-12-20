@@ -28,7 +28,7 @@ fn get_window_title(app: &mut App) -> String {
     assert!(app.is_plugin_added::<bevy::window::WindowPlugin>());
     assert_eq!(count_n_windows(app), 1);
     let mut query = app.world_mut().query::<&Window>();
-    let window = query.single(app.world());
+    let window = query.single(app.world()).unwrap();
     window.title.clone()
 }
 
@@ -36,7 +36,7 @@ fn set_window_title(app: &mut App, title: String) {
     assert!(app.is_plugin_added::<bevy::window::WindowPlugin>());
     assert_eq!(count_n_windows(app), 1);
     let mut query = app.world_mut().query::<&mut Window>();
-    let mut window = query.single_mut(app.world_mut());
+    let mut window = query.single_mut(app.world_mut()).unwrap();
     window.title = title;
 
 }
